@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ==========================================================================
+   DESIGN TOKENS — source: design/…/thepinklickmedia_design_system.md
+   Every color, font, size, radius and shadow used by components lives here.
+   Components must use these tokens (e.g. bg-hot-pink), never raw hex values.
+   ========================================================================== */
+@theme {
+  /* Brand colors */
+  --color-hot-pink: #ff2e88;
+  --color-deep-magenta: #c2185b;
+  --color-soft-blush: #ffd6e8;
+  --color-ink-black: #0b0b0f;
+  --color-warm-off-white: #f9f8f6;
+  --color-pure-white: #ffffff;
+  --color-muted-grey: #6b6b6b;
+  --color-glass-surface: #16161d;
+  --color-glass-border: #262632;
+  --color-whatsapp: #25d366;
+  --color-star-gold: #facc15;
+
+  /* Mode-specific surface tokens */
+  --color-light-outline: #e4e2dd;
+  --color-dark-muted: #9ca3af;
+  --color-input-surface: #fcfbfa;
+
+  /* Fonts (CSS variables are injected by next/font in app/layout.tsx) */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  /* Fixed type scale (from the design system) */
+  --text-title-lg: 1.5rem;
+  --text-title-lg--line-height: 2rem;
+  --text-title-lg--letter-spacing: -0.3px;
+  --text-title-lg--font-weight: 600;
+  --text-body-lg: 1.375rem;
+  --text-body-lg--line-height: 2rem;
+  --text-body-lg--letter-spacing: -0.2px;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-label-lg: 0.9375rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 600;
+  --text-mono-label: 0.75rem;
+  --text-mono-label--line-height: 1rem;
+  --text-mono-label--letter-spacing: 1px;
+  --text-mono-label--font-weight: 700;
+  --text-mono-sm: 0.6875rem;
+  --text-mono-sm--line-height: 1rem;
+  --text-mono-sm--letter-spacing: 0.8px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-md: 80px;
+  --spacing-section-lg: 112px;
+  --spacing-page: 24px;
+  --spacing-page-mobile: 20px;
+
+  /* Layout */
+  --container-site: 1280px;
+  --container-prose: 720px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  /* Shadows & glows */
+  --shadow-nav: 0 12px 40px rgb(11 11 15 / 0.35);
+  --shadow-glow: 0 6px 24px rgb(255 46 136 / 0.4);
+  --shadow-glow-lg: 0 8px 32px rgb(255 46 136 / 0.55);
+  --shadow-glow-ring: 0 0 40px rgb(255 46 136 / 0.65);
+  --shadow-popular: 0 16px 48px rgb(255 46 136 / 0.14);
+  --shadow-card-hover: 0 20px 48px rgb(11 11 15 / 0.1);
+  --shadow-card-hover-dark: 0 20px 48px rgb(0 0 0 / 0.45);
+  --shadow-video: 0 24px 80px rgb(0 0 0 / 0.65);
+  --shadow-whatsapp: 0 8px 24px rgb(37 211 102 / 0.4);
+
+  /* Motion */
+  --ease-card: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee-left: marquee-left var(--marquee-duration, 32s) linear infinite;
+  --animate-marquee-right: marquee-right var(--marquee-duration, 36s) linear infinite;
+
+  --animate-word-reveal: word-reveal 600ms ease-out both;
+  --animate-fade-up: fade-up 700ms var(--ease-card) both;
+
+  @keyframes word-reveal {
+    from { opacity: 0; filter: blur(6px); transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translate3d(0, 20px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes marquee-left {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes marquee-right {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive type utilities: scale smoothly from the design's mobile token
+   (390px) to its desktop token (1440px).
+   -------------------------------------------------------------------------- */
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 1.11rem + 4.19vw, 5.5rem); /* 44 → 88 */
+  line-height: 1.045;
+  letter-spacing: -0.028em;
+}
+@utility type-display-lg {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.21rem + 2.67vw, 4rem); /* 36 → 64 */
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+@utility type-headline-lg {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.875rem, 1.205rem + 1.71vw, 3rem); /* 30 → 48 */
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+}
+@utility type-headline-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 1.2rem + 0.76vw, 2rem); /* 24 → 32 */
+  line-height: 1.19;
+  letter-spacing: -0.019em;
+}
+@utility type-service-row {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.08rem + 2.67vw, 3.5rem); /* 28 → 56 */
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+@utility type-stat {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@utility type-mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-label);
+  line-height: var(--text-mono-label--line-height);
+  letter-spacing: var(--text-mono-label--letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Hollow serif text used in the "Watch our reel" marquee */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.22);
+}
+
+/* Page container: 1280px max, 20px/24px page margins */
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--container-site) + 2 * var(--spacing-page));
+  margin-inline: auto;
+  padding-inline: var(--spacing-page-mobile);
+  @media (width >= 48rem) {
+    padding-inline: var(--spacing-page);
+  }
+}
+
+/* Pink glow line along the top edge of dark glass cards */
+@utility glass-glow {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 1.5rem;
+    top: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-hot-pink), transparent);
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+  }
+  body {
+    background-color: var(--color-warm-off-white);
+    color: var(--color-ink-black);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background-color: var(--color-soft-blush);
+    color: var(--color-ink-black);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-hot-pink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* Lenis smooth scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  /* The custom "View" cursor replaces the native one over project cards */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    [data-cursor] {
+      cursor: none;
+    }
+  }
+}
+
+/* Scroll reveals (<Reveal>, in-view <TextReveal>). Only hidden when JS is running (html.js),
+   so content is always visible without JavaScript. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 24px), 0);
+  transition:
+    opacity 700ms var(--ease-card),
+    transform 700ms var(--ease-card);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+.js [data-reveal-words] .rw {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 600ms ease-out,
+    filter 600ms ease-out,
+    transform 600ms ease-out;
+  transition-delay: calc(var(--reveal-delay, 0s) + var(--i, 0) * 60ms);
+}
+.js [data-reveal-words].is-revealed .rw {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+/* Already on screen at load: shown with the first paint (see RevealObserver) */
+.js [data-reveal].reveal-instant,
+.js [data-reveal-words].reveal-instant .rw {
+  transition: none;
+}
+
+/* Marquee: pause on hover / focus; no movement for reduced-motion users */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .js [data-reveal],
+  .js [data-reveal-words] .rw {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
