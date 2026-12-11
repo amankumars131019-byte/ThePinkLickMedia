@@ -1,5 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import Link from "next/link";
+import { GradientVideo } from "@/components/motion/GradientVideo";
 import { socialIconMap } from "@/components/ui/BrandIcons";
 import { services } from "@/content/services";
 import { companyNav, site } from "@/content/site";
@@ -67,11 +68,16 @@ export function Footer() {
         </div>
 
         <div className="mt-section-sm border-y border-glass-border py-8 md:mt-section-md md:py-10">
-          <p className="text-center font-display text-[11vw] leading-[0.95] font-medium tracking-[-0.05em] xl:text-[10.5rem]">
-            <span className="text-flow-white">The</span>
-            <span className="text-flow-pink pr-[0.06em] italic">Pinklick</span>
-            <span className="text-flow-white">Media</span>
-          </p>
+          {/* Wordmark with the gradient video playing inside the letters:
+              video → text (white on ink, multiply: video shows only through the letters)
+              → ink layer (lighten: everything outside the letters becomes exactly the page colour) */}
+          <div className="relative isolate overflow-hidden bg-deep-magenta">
+            <GradientVideo orientation="landscape" className="opacity-75 brightness-[1.8] saturate-[1.25]" />
+            <p className="relative bg-ink-black text-center font-display text-[11vw] leading-[0.95] font-medium tracking-[-0.05em] text-pure-white mix-blend-multiply xl:text-[10.5rem]">
+              The<span className="italic">Pinklick</span>Media
+            </p>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink-black mix-blend-lighten" />
+          </div>
         </div>
 
         <div className="flex flex-col-reverse gap-6 pt-8 pb-24 md:flex-row md:items-center md:justify-between md:pb-28">

@@ -96,18 +96,8 @@
   --animate-word-reveal: word-reveal 600ms ease-out both;
   --animate-fade-up: fade-up 700ms var(--ease-card) both;
   --animate-glow-sweep: glow-sweep 3s linear infinite;
-  --animate-text-flow: text-flow 6s linear infinite;
 
   /* Shimmer travelling along a gradient line */
-  /* Gradient travelling through clipped text (see text-flow-* utilities) */
-  @keyframes text-flow {
-    from {
-      background-position: 0% 50%;
-    }
-    to {
-      background-position: -300% 50%;
-    }
-  }
   @keyframes glow-sweep {
     from {
       background-position: 100% 0;
@@ -205,46 +195,6 @@
   @media (width >= 48rem) {
     padding-inline: var(--spacing-page);
   }
-}
-
-/* Animated gradient inside text. The gradient repeats every 300% so the loop is seamless. */
-@utility text-flow-pink {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-hot-pink) 0%,
-    var(--color-soft-blush) 12%,
-    var(--color-hot-pink) 24%,
-    var(--color-deep-magenta) 40%,
-    var(--color-hot-pink) 55%,
-    var(--color-soft-blush) 66%,
-    var(--color-hot-pink) 78%,
-    var(--color-deep-magenta) 90%,
-    var(--color-hot-pink) 100%
-  );
-  background-size: 300% 100%;
-  background-repeat: repeat-x;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: var(--animate-text-flow);
-}
-@utility text-flow-white {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-pure-white) 0%,
-    var(--color-pure-white) 30%,
-    var(--color-soft-blush) 40%,
-    var(--color-hot-pink) 45%,
-    var(--color-soft-blush) 50%,
-    var(--color-pure-white) 60%,
-    var(--color-pure-white) 100%
-  );
-  background-size: 300% 100%;
-  background-repeat: repeat-x;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: var(--animate-text-flow);
 }
 
 /* Pink glow line along the top edge of dark glass cards */

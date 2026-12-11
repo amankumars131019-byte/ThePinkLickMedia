@@ -10,7 +10,14 @@ import { cn } from "@/lib/utils";
  * - Muted, inline, no controls, hidden from assistive tech (decorative).
  * - Plays only while on screen; prefers-reduced-motion shows a still frame.
  */
-export function GradientVideo({ className }: { className?: string }) {
+export function GradientVideo({
+  className,
+  orientation = "auto",
+}: {
+  className?: string;
+  /** "auto" switches to the portrait file on portrait screens; "landscape" always uses the wide file */
+  orientation?: "auto" | "landscape";
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const { landscape, portrait } = site.backgroundVideo;
 
@@ -57,8 +64,8 @@ export function GradientVideo({ className }: { className?: string }) {
       poster={landscape.poster}
       className={cn("pointer-events-none absolute inset-0 size-full object-cover", className)}
     >
-      <source src={portrait.webm} type="video/webm" media="(orientation: portrait)" />
-      <source src={portrait.mp4} type="video/mp4" media="(orientation: portrait)" />
+      {orientation === "auto" && <source src={portrait.webm} type="video/webm" media="(orientation: portrait)" />}
+      {orientation === "auto" && <source src={portrait.mp4} type="video/mp4" media="(orientation: portrait)" />}
       <source src={landscape.webm} type="video/webm" />
       <source src={landscape.mp4} type="video/mp4" />
     </video>
