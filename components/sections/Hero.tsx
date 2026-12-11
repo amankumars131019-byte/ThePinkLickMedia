@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { BookCallButton } from "@/components/layout/Booking";
+import { LiquidGradient } from "@/components/motion/LiquidGradient";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -10,20 +10,14 @@ import { LiveClock } from "./LiveClock";
 export function Hero() {
   return (
     <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-ink-black pt-32 pb-8 text-pure-white md:min-h-[max(100svh,1024px)] md:pt-40 md:pb-10">
-      {/* [PLACEHOLDER] abstract 3D pink & chrome visual */}
-      <Image
-        src={site.heroImage.src}
-        alt={site.heroImage.alt}
-        fill
-        priority
-        sizes="100vw"
-        className="animate-ken-burns object-cover opacity-70 will-change-transform"
-      />
+      {/* Static glow shows until (or if) the animated gradient can't run */}
       <div
         aria-hidden="true"
-        className="animate-glow-drift absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,color-mix(in_srgb,var(--color-hot-pink)_20%,transparent)_0%,transparent_55%)] will-change-transform"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--color-hot-pink)_22%,transparent)_0%,transparent_60%)]"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-ink-black/75 via-ink-black/55 to-ink-black" aria-hidden="true" />
+      <LiquidGradient speed={1.2} />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_50%,color-mix(in_srgb,var(--color-ink-black)_70%,transparent)_0%,transparent_100%)]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink-black/50 via-ink-black/35 to-ink-black" aria-hidden="true" />
 
       <div className="container-site relative flex flex-1 flex-col items-start justify-center md:items-center md:text-center">
         <div className="animate-fade-up">

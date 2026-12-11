@@ -36,12 +36,6 @@ export const site = {
       height: 900,
     } satisfies ImageAsset,
   },
-  heroImage: {
-    src: "/placeholders/hero-abstract.jpg",
-    alt: "",
-    width: 1920,
-    height: 1200,
-  } satisfies ImageAsset,
 };
 
 export const mainNav = [

@@ -95,42 +95,9 @@
 
   --animate-word-reveal: word-reveal 600ms ease-out both;
   --animate-fade-up: fade-up 700ms var(--ease-card) both;
-  --animate-glow-drift: glow-drift 8s ease-in-out infinite;
-  --animate-glow-drift-alt: glow-drift-alt 10s ease-in-out infinite;
-  --animate-ken-burns: ken-burns 12s ease-in-out infinite alternate;
   --animate-glow-sweep: glow-sweep 3s linear infinite;
 
-  /* Slow drifting / breathing pink glows (transform + opacity only, GPU friendly) */
-  @keyframes glow-drift {
-    0%,
-    100% {
-      transform: translate3d(-6%, -4%, 0) scale(1);
-      opacity: 0.85;
-    }
-    50% {
-      transform: translate3d(6%, 5%, 0) scale(1.18);
-      opacity: 1;
-    }
-  }
-  @keyframes glow-drift-alt {
-    0%,
-    100% {
-      transform: translate3d(8%, 6%, 0) scale(1.1);
-      opacity: 0.6;
-    }
-    50% {
-      transform: translate3d(-8%, -6%, 0) scale(0.9);
-      opacity: 0.95;
-    }
-  }
-  @keyframes ken-burns {
-    from {
-      transform: scale(1.04) translate3d(0, 0, 0);
-    }
-    to {
-      transform: scale(1.14) translate3d(-1.5%, -1%, 0);
-    }
-  }
+  /* Shimmer travelling along a gradient line */
   @keyframes glow-sweep {
     from {
       background-position: 100% 0;

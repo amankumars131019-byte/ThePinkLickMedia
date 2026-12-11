@@ -32,7 +32,6 @@ const themes = {
 
 // name, width, height, theme, label, sub
 const images = [
-  ["hero-abstract", 1920, 1200, "dark", "", ""],
   ["showreel-poster", 1600, 900, "glass", "Showreel", "Poster frame"],
   ["founder", 800, 1000, "light", "Founder", "Portrait"],
   ...[
