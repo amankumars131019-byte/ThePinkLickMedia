@@ -36,6 +36,11 @@ export const site = {
       height: 900,
     } satisfies ImageAsset,
   },
+  /** Looping liquid-gradient video behind the hero and the closing CTA. Portrait is used on portrait screens. */
+  backgroundVideo: {
+    landscape: { webm: "/video/hero-gradient-landscape.webm", mp4: "/video/hero-gradient-landscape.mp4", poster: "/video/hero-gradient-landscape.jpg" },
+    portrait: { webm: "/video/hero-gradient-portrait.webm", mp4: "/video/hero-gradient-portrait.mp4", poster: "/video/hero-gradient-portrait.jpg" },
+  },
 };
 
 export const mainNav = [

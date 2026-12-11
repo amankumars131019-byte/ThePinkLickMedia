@@ -1,5 +1,5 @@
 import { BookCallButton } from "@/components/layout/Booking";
-import { LiquidGradient } from "@/components/motion/LiquidGradient";
+import { GradientVideo } from "@/components/motion/GradientVideo";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { finalCta } from "@/content/home";
@@ -22,8 +22,8 @@ export function FinalCta({
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--color-hot-pink)_22%,transparent)_0%,transparent_65%)]"
       />
-      <LiquidGradient speed={1.2} />
-      <div aria-hidden="true" className="absolute inset-0 bg-ink-black/35" />
+      <GradientVideo />
+      <div aria-hidden="true" className="absolute inset-0 bg-ink-black/20" />
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_50%,color-mix(in_srgb,var(--color-ink-black)_70%,transparent)_0%,transparent_100%)]" />
       <div className="container-site relative flex flex-col items-center text-center">
         <TextReveal text={headline} emphasis={emphasis} className="type-display-xl max-w-[18ch] text-balance" />

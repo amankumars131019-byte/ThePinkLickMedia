@@ -1,5 +1,5 @@
 import { BookCallButton } from "@/components/layout/Booking";
-import { LiquidGradient } from "@/components/motion/LiquidGradient";
+import { GradientVideo } from "@/components/motion/GradientVideo";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -10,14 +10,14 @@ import { LiveClock } from "./LiveClock";
 export function Hero() {
   return (
     <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-ink-black pt-32 pb-8 text-pure-white md:min-h-[max(100svh,1024px)] md:pt-40 md:pb-10">
-      {/* Static glow shows until (or if) the animated gradient can't run */}
+      {/* Static glow shows until the background video has loaded */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--color-hot-pink)_22%,transparent)_0%,transparent_60%)]"
       />
-      <LiquidGradient speed={1.2} />
+      <GradientVideo />
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_50%,color-mix(in_srgb,var(--color-ink-black)_70%,transparent)_0%,transparent_100%)]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-ink-black/50 via-ink-black/35 to-ink-black" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink-black/35 via-ink-black/20 to-ink-black" aria-hidden="true" />
 
       <div className="container-site relative flex flex-1 flex-col items-start justify-center md:items-center md:text-center">
         <div className="animate-fade-up">
