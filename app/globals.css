@@ -95,7 +95,50 @@
 
   --animate-word-reveal: word-reveal 600ms ease-out both;
   --animate-fade-up: fade-up 700ms var(--ease-card) both;
+  --animate-glow-drift: glow-drift 16s ease-in-out infinite;
+  --animate-glow-drift-alt: glow-drift-alt 20s ease-in-out infinite;
+  --animate-ken-burns: ken-burns 24s ease-in-out infinite alternate;
+  --animate-glow-sweep: glow-sweep 5s linear infinite;
 
+  /* Slow drifting / breathing pink glows (transform + opacity only, GPU friendly) */
+  @keyframes glow-drift {
+    0%,
+    100% {
+      transform: translate3d(-6%, -4%, 0) scale(1);
+      opacity: 0.85;
+    }
+    50% {
+      transform: translate3d(6%, 5%, 0) scale(1.18);
+      opacity: 1;
+    }
+  }
+  @keyframes glow-drift-alt {
+    0%,
+    100% {
+      transform: translate3d(8%, 6%, 0) scale(1.1);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translate3d(-8%, -6%, 0) scale(0.9);
+      opacity: 0.95;
+    }
+  }
+  @keyframes ken-burns {
+    from {
+      transform: scale(1.04) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+    }
+  }
+  @keyframes glow-sweep {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
   @keyframes word-reveal {
     from { opacity: 0; filter: blur(6px); transform: translate3d(0, 14px, 0); }
     to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
@@ -196,7 +239,8 @@
     inset-inline: 1.5rem;
     top: -1px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-hot-pink), transparent);
+    background: linear-gradient(90deg, transparent, var(--color-hot-pink), transparent) 0 0 / 200% 100%;
+    animation: var(--animate-glow-sweep);
     pointer-events: none;
   }
 }

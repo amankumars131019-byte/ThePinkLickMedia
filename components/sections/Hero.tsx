@@ -17,7 +17,11 @@ export function Hero() {
         fill
         priority
         sizes="100vw"
-        className="object-cover opacity-70"
+        className="animate-ken-burns object-cover opacity-70 will-change-transform"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-glow-drift absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,color-mix(in_srgb,var(--color-hot-pink)_20%,transparent)_0%,transparent_55%)] will-change-transform"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-ink-black/75 via-ink-black/55 to-ink-black" aria-hidden="true" />
 
