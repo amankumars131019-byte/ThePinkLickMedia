@@ -68,7 +68,9 @@ export function Footer() {
 
         <div className="mt-section-sm border-y border-glass-border py-8 md:mt-section-md md:py-10">
           <p className="text-center font-display text-[11vw] leading-[0.95] font-medium tracking-[-0.05em] xl:text-[10.5rem]">
-            The<span className="italic text-hot-pink">Pinklick</span>Media
+            <span className="text-flow-white">The</span>
+            <span className="text-flow-pink pr-[0.06em] italic">Pinklick</span>
+            <span className="text-flow-white">Media</span>
           </p>
         </div>
 
