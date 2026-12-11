@@ -95,10 +95,10 @@
 
   --animate-word-reveal: word-reveal 600ms ease-out both;
   --animate-fade-up: fade-up 700ms var(--ease-card) both;
-  --animate-glow-drift: glow-drift 16s ease-in-out infinite;
-  --animate-glow-drift-alt: glow-drift-alt 20s ease-in-out infinite;
-  --animate-ken-burns: ken-burns 24s ease-in-out infinite alternate;
-  --animate-glow-sweep: glow-sweep 5s linear infinite;
+  --animate-glow-drift: glow-drift 8s ease-in-out infinite;
+  --animate-glow-drift-alt: glow-drift-alt 10s ease-in-out infinite;
+  --animate-ken-burns: ken-burns 12s ease-in-out infinite alternate;
+  --animate-glow-sweep: glow-sweep 3s linear infinite;
 
   /* Slow drifting / breathing pink glows (transform + opacity only, GPU friendly) */
   @keyframes glow-drift {
