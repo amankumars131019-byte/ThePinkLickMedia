@@ -1,5 +1,6 @@
 import { BookCallButton } from "@/components/layout/Booking";
 import { GradientVideo } from "@/components/motion/GradientVideo";
+import { HeroGhost } from "@/components/motion/HeroGhost";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { Button } from "@/components/ui/Button";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -18,6 +19,7 @@ export function Hero() {
       <GradientVideo />
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_50%,color-mix(in_srgb,var(--color-ink-black)_70%,transparent)_0%,transparent_100%)]" />
       <div className="absolute inset-0 bg-gradient-to-b from-ink-black/35 via-ink-black/20 to-ink-black" aria-hidden="true" />
+      <HeroGhost />
 
       <div className="container-site relative flex flex-1 flex-col items-start justify-center md:items-center md:text-center">
         <div className="animate-fade-up">
