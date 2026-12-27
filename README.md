@@ -29,7 +29,8 @@ Checks: `npm run typecheck`, `npm run lint`, `npm run build`.
 - All copy: `content/*.ts` (typed). Blog posts: `content/blog/*.mdx`.
 - Work images: `public/work/*` — made in-house for the concept projects (3D renders and layouts).
   Swap in client work as it arrives.
-- Other images: `public/placeholders/*` — labelled placeholders (blog covers, founder photo). Replace with
+- Blog covers: `public/blog-covers/*` — 3D renders made for each post.
+- Other images: `public/placeholders/*` — labelled placeholders (founder photo). Replace with
   real images (same file names, or update the paths in `content/`).
 - Hidden until real data exists (empty arrays / `ready: false`):
   `content/testimonials.ts`, `content/stats.ts`, `content/clients.ts`, `content/about.ts` (founder).
