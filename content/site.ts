@@ -30,7 +30,7 @@ export const site = {
   showreel: {
     src: "",
     poster: {
-      src: "/placeholders/showreel-poster.jpg",
+      src: "/work/showreel-poster.jpg",
       alt: "ThePinklickMedia showreel",
       width: 1600,
       height: 900,

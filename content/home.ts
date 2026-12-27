@@ -8,21 +8,21 @@ export const hero = {
   secondaryCta: "See Our Work",
 };
 
-/** Images for the two-row work tile marquee. [PLACEHOLDER] swap for reels thumbnails, ad creatives, AI shots, mockups. */
+/** Images for the two-row work tile marquee, taken from the concept projects. */
 export const workTiles = {
   rowOne: [
-    { src: "/placeholders/tile-1.jpg", alt: "Reel thumbnail", width: 800, height: 600 },
-    { src: "/placeholders/tile-2.jpg", alt: "Ad creative", width: 600, height: 600 },
-    { src: "/placeholders/tile-3.jpg", alt: "AI product shot", width: 800, height: 600 },
-    { src: "/placeholders/tile-4.jpg", alt: "Brand mockup", width: 640, height: 600 },
-    { src: "/placeholders/tile-5.jpg", alt: "Reel thumbnail", width: 800, height: 600 },
+    { src: "/work/tile-skin-ad.jpg", alt: "Skincare ad with a pink serum bottle", width: 800, height: 600 },
+    { src: "/work/cafe-3.jpg", alt: "Café reel covers", width: 800, height: 600 },
+    { src: "/work/coffee-3.jpg", alt: "Coffee product shot with gifts", width: 800, height: 600 },
+    { src: "/work/clinic.jpg", alt: "Dental clinic brand identity", width: 800, height: 600 },
+    { src: "/work/realestate-2.jpg", alt: "Property tour reel frames", width: 800, height: 600 },
   ],
   rowTwo: [
-    { src: "/placeholders/tile-6.jpg", alt: "Carousel design", width: 800, height: 600 },
-    { src: "/placeholders/tile-7.jpg", alt: "AI video ad frame", width: 640, height: 600 },
-    { src: "/placeholders/tile-8.jpg", alt: "Website mockup", width: 800, height: 600 },
-    { src: "/placeholders/tile-9.jpg", alt: "Ad creative", width: 600, height: 600 },
-    { src: "/placeholders/tile-10.jpg", alt: "Brand mockup", width: 800, height: 600 },
+    { src: "/work/tile-coffee-ad.jpg", alt: "Coffee ad creative", width: 800, height: 600 },
+    { src: "/work/tile-cafe.jpg", alt: "Café social ad with a latte", width: 800, height: 600 },
+    { src: "/work/clinic-2.jpg", alt: "Clinic website on mobile", width: 800, height: 600 },
+    { src: "/work/skincare-3.jpg", alt: "Serum ad creative", width: 800, height: 600 },
+    { src: "/work/tile-realty.jpg", alt: "Real estate ad with a tower at dusk", width: 800, height: 600 },
   ],
 };
 

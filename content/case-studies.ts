@@ -6,7 +6,7 @@ import type { CaseStudy, WorkCategory } from "./types";
  * labelled "Concept" on the site. Never claim results for work a brand didn't hire you for:
  * keep `results` empty for concepts. When you add real client work, set kind: "Client",
  * fill in `results` with verified numbers and add a `quote` (with permission).
- * All images are [PLACEHOLDER]s in /public/placeholders — replace with real work.
+ * Images live in /public/work: 3D product renders and layouts made in-house for these concepts.
  */
 export const workPage = {
   label: "Work",
@@ -23,8 +23,8 @@ export const featuredWorkSection = {
   cta: "View All Work",
 };
 
-const img = (name: string, alt: string, width = 1200, height = 900) => ({
-  src: `/placeholders/${name}.jpg`,
+const img = (name: string, alt: string, width = 1600, height = 1200) => ({
+  src: `/work/${name}.jpg`,
   alt,
   width,
   height,
@@ -54,10 +54,10 @@ export const caseStudies: CaseStudy[] = [
       "Built a launch-week posting plan across Instagram and TikTok.",
     ],
     results: [],
-    cover: img("work-skincare", "Concept: skincare launch reel frames on a pink backdrop", 1200, 1500),
+    cover: img("skincare", "Halo & Hue Dew Serum bottle on a pink acrylic block"),
     gallery: [
-      img("work-skincare-2", "Concept: creator-style skincare review frame"),
-      img("work-skincare-3", "Concept: serum texture close-up ad creative"),
+      img("skincare-2", "Three phone frames from the Halo & Hue launch reel, opening on a hook and ending on the product"),
+      img("skincare-3", "Halo & Hue ad with a serum drop close-up and the line Glow that stays put"),
     ],
     featured: true,
   },
@@ -83,10 +83,10 @@ export const caseStudies: CaseStudy[] = [
       "Planned a weekly mix of tours, market updates and neighbourhood stories.",
     ],
     results: [],
-    cover: img("work-realestate", "Concept: luxury apartment listing video frame", 1200, 900),
+    cover: img("realestate", "High-rise living room at dusk with a wall of windows over the city"),
     gallery: [
-      img("work-realestate-2", "Concept: agent-hosted property tour reel"),
-      img("work-realestate-3", "Concept: neighbourhood guide carousel"),
+      img("realestate-2", "Three phone frames from a Dune Key Realty listing tour reel"),
+      img("realestate-3", "Three slides from a Dune Key Realty area guide carousel"),
     ],
     featured: true,
   },
@@ -112,10 +112,10 @@ export const caseStudies: CaseStudy[] = [
       "Set up tracking so every booking could be traced back to an ad.",
     ],
     results: [],
-    cover: img("work-cafe", "Concept: brunch table flat-lay for a cafe ad", 1200, 1500),
+    cover: img("cafe", "Pancake stack with syrup and berries between two lattes"),
     gallery: [
-      img("work-cafe-2", "Concept: weekend offer story ad"),
-      img("work-cafe-3", "Concept: cafe reel cover frames"),
+      img("cafe-2", "Two Little Ember Café story ads for weekend brunch"),
+      img("cafe-3", "Three Little Ember Café reel covers"),
     ],
     featured: true,
   },
@@ -141,10 +141,10 @@ export const caseStudies: CaseStudy[] = [
       "Delivered usage-ready files sized for ads, the website and marketplaces.",
     ],
     results: [],
-    cover: img("work-coffee", "Concept: AI-generated coffee bag product shot", 1200, 900),
+    cover: img("coffee", "Ridgeline Roasters Campfire Blend coffee bag on a terracotta block"),
     gallery: [
-      img("work-coffee-2", "Concept: AI coffee scene on a kitchen counter"),
-      img("work-coffee-3", "Concept: AI seasonal gifting product shot"),
+      img("coffee-2", "Ridgeline Roasters coffee bag on a kitchen counter with a latte"),
+      img("coffee-3", "Ridgeline Roasters coffee bag with wrapped gifts and string lights"),
     ],
     featured: true,
   },
@@ -170,10 +170,10 @@ export const caseStudies: CaseStudy[] = [
       "Created social templates so the front-desk team can post in minutes.",
     ],
     results: [],
-    cover: img("work-clinic", "Concept: dental clinic brand identity mockup", 1200, 1500),
+    cover: img("clinic", "Brightside Dental logo, wordmark, appointment card, type and colour palette"),
     gallery: [
-      img("work-clinic-2", "Concept: clinic website on mobile"),
-      img("work-clinic-3", "Concept: clinic social media templates"),
+      img("clinic-2", "Brightside Dental mobile website with an online booking screen"),
+      img("clinic-3", "Six Brightside Dental social post templates"),
     ],
   },
 ];

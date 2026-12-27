@@ -27,8 +27,10 @@ Checks: `npm run typecheck`, `npm run lint`, `npm run build`.
 ## Where content lives
 
 - All copy: `content/*.ts` (typed). Blog posts: `content/blog/*.mdx`.
-- Images: `public/placeholders/*` — every file is a labelled placeholder. Replace with real images
-  (same file names, or update the paths in `content/`).
+- Work images: `public/work/*` — made in-house for the concept projects (3D renders and layouts).
+  Swap in client work as it arrives.
+- Other images: `public/placeholders/*` — labelled placeholders (blog covers, founder photo). Replace with
+  real images (same file names, or update the paths in `content/`).
 - Hidden until real data exists (empty arrays / `ready: false`):
   `content/testimonials.ts`, `content/stats.ts`, `content/clients.ts`, `content/about.ts` (founder).
 - Case studies in `content/case-studies.ts` are **Concept** work and are labelled as such on the site.
